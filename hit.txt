@@ -1,2 +1,24 @@
-hello
-vvce
+FROM httpd:latest
+COPY index.html /urs/local/apache2/htdocs
+
+docker build -t name2 .
+docker run -d --name go -p 8081:80 name2
+
+
+
+
+
+
+FROM openjdk:21
+WORKDIR  /app
+COPY . /app
+RUN  ["javac","j.java"]
+CMD  ["java","j"]
+
+
+ javac j.java
+ java j
+ docker build -t name1 .
+ docker run --name testdocker name1
+ docker tag name:latest hemanthj79/name1"v1"
+ docker push hemanthj79/name1:v1
